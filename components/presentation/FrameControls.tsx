@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface FrameControlsProps {
@@ -9,6 +9,7 @@ interface FrameControlsProps {
   onPrev: () => void;
   onNext: () => void;
   onClose: () => void;
+  onDownloadAll?: () => void;
   visible: boolean;
 }
 
@@ -18,6 +19,7 @@ export function FrameControls({
   onPrev,
   onNext,
   onClose,
+  onDownloadAll,
   visible,
 }: FrameControlsProps) {
   if (!visible) return null;
@@ -48,6 +50,20 @@ export function FrameControls({
         >
           <ChevronRight className="h-8 w-8" />
         </Button>
+      </div>
+
+      <div className="absolute bottom-4 left-4">
+        {onDownloadAll && (
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onDownloadAll}
+            className="text-zinc-400 hover:text-white"
+          >
+            <Download className="h-5 w-5 mr-1" />
+            Download All
+          </Button>
+        )}
       </div>
 
       <div className="absolute bottom-4 right-4">

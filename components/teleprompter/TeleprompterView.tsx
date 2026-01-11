@@ -9,9 +9,9 @@ interface TeleprompterViewProps {
 }
 
 const SPEED_MAP = {
-  slow: 1,
-  medium: 2,
-  fast: 3,
+  slow: 0.5,
+  medium: 1,
+  fast: 2,
 };
 
 export function TeleprompterView({ script, isScrolling, speed }: TeleprompterViewProps) {
