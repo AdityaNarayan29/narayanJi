@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useCallback } from "react";
 
 interface TeleprompterViewProps {
   script: string;
@@ -9,40 +9,50 @@ interface TeleprompterViewProps {
 }
 
 const SPEED_MAP = {
-  slow: 0.5,
-  medium: 1,
-  fast: 2,
+  slow: 1,
+  medium: 2,
+  fast: 4,
 };
 
 export function TeleprompterView({ script, isScrolling, speed }: TeleprompterViewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const animationRef = useRef<number | undefined>(undefined);
+  const animationRef = useRef<number | null>(null);
+  const lastTimeRef = useRef<number>(0);
 
-  useEffect(() => {
-    if (!isScrolling || !containerRef.current) {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
-      return;
+  const scroll = useCallback(() => {
+    if (!containerRef.current) return;
+
+    const now = performance.now();
+    const delta = now - lastTimeRef.current;
+
+    // Scroll at consistent rate regardless of frame rate
+    if (delta >= 16) { // ~60fps
+      const scrollSpeed = SPEED_MAP[speed];
+      containerRef.current.scrollTop += scrollSpeed;
+      lastTimeRef.current = now;
     }
 
-    const scrollSpeed = SPEED_MAP[speed];
-
-    const scroll = () => {
-      if (containerRef.current) {
-        containerRef.current.scrollTop += scrollSpeed;
-        animationRef.current = requestAnimationFrame(scroll);
-      }
-    };
-
     animationRef.current = requestAnimationFrame(scroll);
+  }, [speed]);
+
+  useEffect(() => {
+    if (isScrolling) {
+      lastTimeRef.current = performance.now();
+      animationRef.current = requestAnimationFrame(scroll);
+    } else {
+      if (animationRef.current !== null) {
+        cancelAnimationFrame(animationRef.current);
+        animationRef.current = null;
+      }
+    }
 
     return () => {
-      if (animationRef.current) {
+      if (animationRef.current !== null) {
         cancelAnimationFrame(animationRef.current);
+        animationRef.current = null;
       }
     };
-  }, [isScrolling, speed]);
+  }, [isScrolling, scroll]);
 
   // Split script into paragraphs
   const paragraphs = script.split("\n\n").filter((p) => p.trim());
@@ -50,8 +60,7 @@ export function TeleprompterView({ script, isScrolling, speed }: TeleprompterVie
   return (
     <div
       ref={containerRef}
-      className="flex-1 overflow-y-auto px-8 py-16 scroll-smooth"
-      style={{ scrollBehavior: isScrolling ? "auto" : "smooth" }}
+      className="flex-1 overflow-y-scroll px-8 pt-16 pb-32"
     >
       <div className="max-w-2xl mx-auto space-y-8">
         {paragraphs.map((paragraph, index) => (

@@ -77,7 +77,7 @@ export default function TeleprompterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black flex flex-col">
+    <div className="h-screen bg-black flex flex-col overflow-hidden">
       {/* Close button */}
       <div className="absolute top-4 right-4 z-10">
         <Button
