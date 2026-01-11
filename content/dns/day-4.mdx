@@ -1,0 +1,140 @@
+---
+title: "DNS — Why Distributed"
+series: "dns"
+day: 4
+status: "draft"
+publishedDate: ""
+duration: "40 sec"
+thumbnailText: "No Single Point of Failure 🌐"
+---
+
+<Script>
+Aaj tha FAANG HLD ka day 4 for me.
+
+Ek question — DNS ke itne saare servers kyun hain? Ek central database kyun nahi?
+
+3 reasons:
+
+1. Scale — Billions of queries per day. Ek server handle nahi kar sakta.
+
+2. Latency — Server India mein hai, user US mein. Zyada time lagega. Multiple servers = faster response.
+
+3. Reliability — Agar ek server down hua, pura internet down? No way! Distributed = no single point of failure.
+
+Isi liye DNS is one of the most distributed systems in the world.
+
+Root servers? 13 globally. TLD servers? Hundreds. Authoritative? Millions.
+
+Kal bataunga DNS records ke baare mein — A, AAAA, CNAME aur MX.
+
+Tada!
+</Script>
+
+<Frames>
+<Frame title="The Problem" voiceover="Central database kyun nahi?">
+```mermaid
+graph TD
+    A["🌍 Billions of users"] --> B["🖥️ ONE Server?"]
+    B --> C["❌ Impossible!"]
+```
+</Frame>
+
+<Frame title="Reason 1: Scale" voiceover="Billions of queries">
+```mermaid
+graph TD
+    subgraph "Daily DNS Queries"
+        A["🔍 Google: 8.5 billion"]
+        B["🔍 Facebook: 2 billion"]
+        C["🔍 Every website..."]
+    end
+    D["One server? 💀"]
+```
+</Frame>
+
+<Frame title="Reason 2: Latency" voiceover="Closer = faster">
+```mermaid
+graph LR
+    subgraph "With Distributed DNS"
+        A["🇮🇳 User in India"] --> B["🖥️ Server in India"]
+        C["🇺🇸 User in USA"] --> D["🖥️ Server in USA"]
+    end
+    E["⚡ Low Latency!"]
+```
+</Frame>
+
+<Frame title="Reason 3: Reliability" voiceover="No single point of failure">
+```mermaid
+graph TD
+    A["🖥️ Server 1 Down"] --> B["🖥️ Server 2 Available"]
+    B --> C["🖥️ Server 3 Available"]
+    C --> D["✅ Internet still works!"]
+```
+</Frame>
+</Frames>
+
+<Social>
+<Reel>
+DNS mein itne servers kyun? Ek central database kyun nahi? 🤔
+
+3 reasons:
+1. Scale — Billions of daily queries
+2. Latency — Closer servers = faster response
+3. Reliability — No single point of failure
+
+Root servers: 13 globally
+TLD servers: Hundreds
+Authoritative: Millions!
+
+Day 4 of FAANG HLD series!
+
+#systemdesign #faang #coding #dsa #techinterview #developer #softwaredeveloper #india #hinditechcontent
+</Reel>
+
+<YouTubeTitle>
+Why DNS is Distributed | FAANG HLD Day 4 | System Design
+</YouTubeTitle>
+
+<YouTubeDescription>
+Day 4 of my FAANG High-Level Design series!
+
+Today: Why is DNS so distributed?
+
+3 key reasons:
+1. SCALE — Billions of queries per day
+2. LATENCY — Servers close to users = faster
+3. RELIABILITY — No single point of failure
+
+The numbers:
+- 13 Root server clusters globally
+- Hundreds of TLD servers
+- Millions of Authoritative servers
+
+This is what makes the internet resilient!
+
+---
+
+#systemdesign #dns #faang #hld #interviewprep
+</YouTubeDescription>
+</Social>
+
+<Revision>
+- DNS is one of the most distributed systems
+- 3 reasons for distribution:
+  1. Scale: Handle billions of queries
+  2. Latency: Servers close to users
+  3. Reliability: No single point of failure
+- 13 Root server clusters (not just 13 servers!)
+- Each "root server" = hundreds of actual servers
+- Anycast routing sends queries to nearest server
+</Revision>
+
+<Timing>
+| Timestamp | Content | Visual |
+|-----------|---------|--------|
+| 0:00-0:03 | Hook | Talking head |
+| 0:03-0:10 | The problem | Frame 1 |
+| 0:10-0:18 | Scale reason | Frame 2 |
+| 0:18-0:26 | Latency reason | Frame 3 |
+| 0:26-0:34 | Reliability | Frame 4 |
+| 0:34-0:40 | Sign-off | Talking head |
+</Timing>

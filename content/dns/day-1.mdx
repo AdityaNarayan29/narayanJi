@@ -1,0 +1,134 @@
+---
+title: "DNS — Why It Exists"
+series: "dns"
+day: 1
+status: "posted"
+publishedDate: "2025-01-15"
+duration: "35 sec"
+thumbnailText: "DNS = Phonebook 📖"
+---
+
+<Script>
+Aaj tha FAANG HLD ka day 1 for me.
+
+Dekho, 192.168.1.1 — easily yaad rehta hai? Chalo, agar yaad rehta bhi hai, kitne IP addresses yaad rakhoge?
+
+Isi liye aaya DNS. Think of it like internet ki phonebook — tum naam dalo, wo ek process ke through IP fetch karke uspe redirect kar deta hai.
+
+But ye phonebook kaam kaise karti hai? Wo kal bataunga.
+
+Tada!
+</Script>
+
+<Frames>
+<Frame title="The Problem" voiceover="192.168.1.1 yaad rehta hai?">
+```mermaid
+graph TD
+    subgraph "Yaad kar sakte ho? 🤔"
+        A["142.250.190.78 → Google"]
+        B["172.217.14.206 → YouTube"]
+        C["157.240.1.35 → Instagram"]
+        D["20.205.243.166 → GitHub"]
+    end
+    E["🤯 Kitne yaad rakhoge?"]
+```
+</Frame>
+
+<Frame title="The Solution" voiceover="Isi liye aaya DNS">
+```mermaid
+graph TD
+    subgraph "📖 DNS = Internet ki Phonebook"
+        A["google.com"] --> B["142.250.190.78"]
+        C["youtube.com"] --> D["172.217.14.206"]
+        E["instagram.com"] --> F["157.240.1.35"]
+    end
+```
+</Frame>
+
+<Frame title="The Flow" voiceover="Naam dalo, IP fetch, redirect">
+```mermaid
+graph LR
+    A["😀 User"] -->|"google.com"| B["📖 DNS"]
+    B -->|"142.250.190.78"| C["🌐 Website"]
+```
+</Frame>
+
+<Frame title="Cliffhanger" voiceover="Kal bataunga...">
+```mermaid
+graph TD
+    A["📖 DNS"] --> B["🔮 ???"]
+    B --> C["Kal bataunga..."]
+```
+</Frame>
+</Frames>
+
+<Social>
+<Reel>
+DNS samajh lo 30 seconds mein 🔥
+
+192.168.1.1 yaad hai? Nahi na. Isliye DNS exist karta hai.
+
+Internet ki phonebook — naam do, IP lo.
+
+Day 1 of FAANG HLD series. Follow for daily system design content!
+
+#systemdesign #faang #coding #dsa #techinterview #developer #softwaredeveloper #india #hinditechcontent
+</Reel>
+
+<YouTubeTitle>
+DNS Explained in 30 Seconds | FAANG HLD Day 1 | System Design
+</YouTubeTitle>
+
+<YouTubeDescription>
+Day 1 of my FAANG High-Level Design series!
+
+Today: DNS — Why does it exist?
+
+DNS = Internet ki phonebook
+- You give a name (google.com)
+- DNS gives you the IP (142.250.190.78)
+- Website opens!
+
+But how does this phonebook actually work? Tomorrow we'll cover domain structure.
+
+---
+
+🔥 Follow the series:
+Day 1: DNS Intro (You're here!)
+Day 2: Domain Structure
+Day 3: Resolution Flow
+Day 4: Why Distributed
+Day 5: DNS Records
+Day 6: Real World Setup
+
+---
+
+#systemdesign #dns #faang #hld #interviewprep
+
+---
+
+Timestamps:
+0:00 The Problem
+0:05 What is DNS
+0:15 How it works
+0:25 Tomorrow's topic
+</YouTubeDescription>
+</Social>
+
+<Revision>
+- DNS = Domain Name System = Internet ki phonebook
+- Converts domain names → IP addresses
+- Without DNS, we'd have to remember IPs for every website
+- Key insight: Human-readable names mapped to machine-readable addresses
+</Revision>
+
+<Timing>
+| Timestamp | Content | Visual |
+|-----------|---------|--------|
+| 0:00-0:03 | Hook: "Aaj tha FAANG HLD..." | Talking head |
+| 0:03-0:10 | Problem: "192.168.1.1 yaad hai?" | Frame 1 |
+| 0:10-0:18 | Solution: "DNS = phonebook" | Frame 2 |
+| 0:18-0:28 | Flow explanation | Frame 3 |
+| 0:28-0:32 | Cliffhanger | Frame 4 |
+| 0:32-0:35 | Sign-off: "Tada!" | Talking head |
+</Timing>

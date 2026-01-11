@@ -1,0 +1,134 @@
+---
+title: "DNS — Resolution Flow"
+series: "dns"
+day: 3
+status: "scripted"
+publishedDate: ""
+duration: "45 sec"
+thumbnailText: "DNS Query Flow 🔄"
+---
+
+<Script>
+Aaj tha FAANG HLD ka day 3 for me.
+
+Ab samjho ki DNS actually IP kaise dhundta hai.
+
+Step 1: Browser pehle apna cache check karta hai. Agar recently visit kiya, IP yaad hai.
+
+Step 2: Fir OS ka cache check hota hai.
+
+Step 3: Agar wahan nahi mila, request jaati hai Recursive Resolver ko — usually your ISP ka server.
+
+Step 4: Resolver puchta hai Root Server se — "bhai .com ka TLD server kidhar hai?"
+
+Step 5: TLD server bolta hai — "google.com ka Authoritative server yahan hai"
+
+Step 6: Authoritative server finally IP deta hai!
+
+Phew! Itna hota hai ek simple search ke peeche.
+
+Kal bataunga ki ye distributed kyun hai.
+
+Tada!
+</Script>
+
+<Frames>
+<Frame title="Step 1-2: Local Cache" voiceover="Pehle cache check">
+```mermaid
+graph TD
+    A["😀 User types google.com"] --> B["🌐 Browser Cache"]
+    B -->|"Not found"| C["💻 OS Cache"]
+    C -->|"Not found"| D["➡️ Network Request"]
+```
+</Frame>
+
+<Frame title="Step 3: Recursive Resolver" voiceover="ISP ka server">
+```mermaid
+graph LR
+    A["💻 Your Computer"] --> B["🔄 Recursive Resolver"]
+    B1["Usually ISP's Server"] -.-> B
+    B2["8.8.8.8 = Google DNS"] -.-> B
+```
+</Frame>
+
+<Frame title="Step 4-6: The Journey" voiceover="Root → TLD → Authoritative">
+```mermaid
+graph TD
+    A["🔄 Resolver"] -->|"Where is .com?"| B["🌍 Root Server"]
+    B -->|".com is here"| C["📁 TLD Server"]
+    C -->|"google.com is here"| D["🎯 Authoritative Server"]
+    D -->|"IP: 142.250.190.78"| A
+```
+</Frame>
+
+<Frame title="Complete Flow" voiceover="Full picture">
+```mermaid
+graph LR
+    A["😀"] --> B["🌐"] --> C["💻"] --> D["🔄"] --> E["🌍"] --> F["📁"] --> G["🎯"]
+    G --> H["✅ IP Found!"]
+```
+</Frame>
+</Frames>
+
+<Social>
+<Reel>
+Ek Google search ke peeche kitna drama hota hai? 🎭
+
+1. Browser cache check
+2. OS cache check
+3. Recursive Resolver (ISP)
+4. Root Server
+5. TLD Server
+6. Authoritative Server
+7. Finally IP milta hai!
+
+Day 3 of FAANG HLD series!
+
+#systemdesign #faang #coding #dsa #techinterview #developer #softwaredeveloper #india #hinditechcontent
+</Reel>
+
+<YouTubeTitle>
+DNS Resolution Flow | FAANG HLD Day 3 | Complete Journey
+</YouTubeTitle>
+
+<YouTubeDescription>
+Day 3 of my FAANG High-Level Design series!
+
+Today: How DNS actually resolves a domain name
+
+The journey:
+1. Browser Cache
+2. OS Cache
+3. Recursive Resolver (ISP)
+4. Root Server → Where is .com?
+5. TLD Server → Where is google.com?
+6. Authoritative Server → Here's the IP!
+
+All this happens in milliseconds!
+
+---
+
+#systemdesign #dns #faang #hld #interviewprep
+</YouTubeDescription>
+</Social>
+
+<Revision>
+- DNS Resolution = 6 step process
+- Local: Browser Cache → OS Cache
+- Network: Recursive Resolver → Root → TLD → Authoritative
+- Root servers know TLD locations
+- TLD servers know domain's authoritative server
+- Authoritative server has the actual IP
+- Caching at each level speeds up future requests
+</Revision>
+
+<Timing>
+| Timestamp | Content | Visual |
+|-----------|---------|--------|
+| 0:00-0:03 | Hook | Talking head |
+| 0:03-0:12 | Local cache | Frame 1 |
+| 0:12-0:20 | Resolver | Frame 2 |
+| 0:20-0:35 | Server journey | Frame 3 |
+| 0:35-0:42 | Complete flow | Frame 4 |
+| 0:42-0:45 | Sign-off | Talking head |
+</Timing>

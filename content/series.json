@@ -1,0 +1,25 @@
+{
+  "series": [
+    {
+      "id": "dns",
+      "title": "DNS",
+      "description": "Domain Name System - Internet ki phonebook",
+      "totalDays": 6,
+      "order": 1
+    },
+    {
+      "id": "load-balancer",
+      "title": "Load Balancer",
+      "description": "Traffic distribution across servers",
+      "totalDays": 5,
+      "order": 2
+    },
+    {
+      "id": "caching",
+      "title": "Caching",
+      "description": "Speed up with stored data",
+      "totalDays": 4,
+      "order": 3
+    }
+  ]
+}

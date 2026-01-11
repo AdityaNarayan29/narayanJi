@@ -1,0 +1,126 @@
+---
+title: "DNS — DNS Records"
+series: "dns"
+day: 5
+status: "draft"
+publishedDate: ""
+duration: "45 sec"
+thumbnailText: "A, AAAA, CNAME, MX 📝"
+---
+
+<Script>
+Aaj tha FAANG HLD ka day 5 for me.
+
+DNS sirf IP address nahi store karta. Bahut kuch aur bhi hota hai — ye sab DNS Records mein hota hai.
+
+A Record — Domain ko IPv4 address se map karta hai. google.com → 142.250.190.78
+
+AAAA Record — Same cheez, but IPv6 ke liye. Ye longer address hai future ke liye.
+
+CNAME — Canonical Name. Ek domain ko dusre domain pe point karta hai. www.google.com → google.com
+
+MX — Mail Exchange. Email kahan jaaye? Gmail ke MX records batate hain ki mail kahan deliver ho.
+
+TXT — Text records. Verification ke liye use hota hai. "Haan, ye domain mera hai!"
+
+Kal last day — real world mein DNS setup kaise karte hain.
+
+Tada!
+</Script>
+
+<Frames>
+<Frame title="A Record" voiceover="Domain to IPv4">
+```mermaid
+graph LR
+    A["google.com"] -->|"A Record"| B["142.250.190.78"]
+    C["IPv4 Address"] -.-> B
+```
+</Frame>
+
+<Frame title="AAAA Record" voiceover="Domain to IPv6">
+```mermaid
+graph LR
+    A["google.com"] -->|"AAAA Record"| B["2607:f8b0:4004:800::200e"]
+    C["IPv6 Address"] -.-> B
+    D["🔮 Future proof!"] -.-> B
+```
+</Frame>
+
+<Frame title="CNAME Record" voiceover="Domain to domain">
+```mermaid
+graph LR
+    A["www.google.com"] -->|"CNAME"| B["google.com"]
+    B -->|"A Record"| C["142.250.190.78"]
+```
+</Frame>
+
+<Frame title="MX Record" voiceover="Mail Exchange">
+```mermaid
+graph TD
+    A["📧 Email to user@gmail.com"] --> B["MX Lookup"]
+    B --> C["gmail-smtp-in.l.google.com"]
+    C --> D["📬 Mail Delivered!"]
+```
+</Frame>
+</Frames>
+
+<Social>
+<Reel>
+DNS Records samjho 45 seconds mein! 📝
+
+A Record → Domain to IPv4
+AAAA Record → Domain to IPv6
+CNAME → Domain to Domain
+MX → Where to send email
+TXT → Verification purposes
+
+Interview mein puchte hain! 🎯
+
+Day 5 of FAANG HLD series!
+
+#systemdesign #faang #coding #dsa #techinterview #developer #softwaredeveloper #india #hinditechcontent
+</Reel>
+
+<YouTubeTitle>
+DNS Records Explained | A, AAAA, CNAME, MX | FAANG HLD Day 5
+</YouTubeTitle>
+
+<YouTubeDescription>
+Day 5 of my FAANG High-Level Design series!
+
+Today: Different types of DNS Records
+
+A Record — Maps domain to IPv4 address
+AAAA Record — Maps domain to IPv6 address
+CNAME — Points domain to another domain
+MX — Mail Exchange, where emails go
+TXT — Text records for verification
+
+These are commonly asked in system design interviews!
+
+---
+
+#systemdesign #dns #faang #hld #interviewprep
+</YouTubeDescription>
+</Social>
+
+<Revision>
+- A Record: Domain → IPv4 (most common)
+- AAAA Record: Domain → IPv6 (4 A's = IPv6)
+- CNAME: Domain → another Domain (alias)
+- MX: Mail Exchange records (email routing)
+- TXT: Text records (verification, SPF, DKIM)
+- NS: Name Server records (who manages this domain)
+- PTR: Reverse lookup (IP → Domain)
+</Revision>
+
+<Timing>
+| Timestamp | Content | Visual |
+|-----------|---------|--------|
+| 0:00-0:03 | Hook | Talking head |
+| 0:03-0:12 | A Record | Frame 1 |
+| 0:12-0:20 | AAAA Record | Frame 2 |
+| 0:20-0:30 | CNAME | Frame 3 |
+| 0:30-0:40 | MX Record | Frame 4 |
+| 0:40-0:45 | Sign-off | Talking head |
+</Timing>

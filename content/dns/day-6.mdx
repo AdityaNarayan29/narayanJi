@@ -1,0 +1,152 @@
+---
+title: "DNS — Real World Setup"
+series: "dns"
+day: 6
+status: "draft"
+publishedDate: ""
+duration: "50 sec"
+thumbnailText: "GoDaddy + Vercel 🚀"
+---
+
+<Script>
+Aaj tha FAANG HLD ka day 6 for me — DNS series ka last day!
+
+Ab theory se real world pe aate hain. Agar tumne kabhi website deploy ki hai, ye sab kiya hoga.
+
+Step 1: Domain kharido — GoDaddy, Namecheap, Google Domains se.
+
+Step 2: Website host karo — Vercel, Netlify, AWS pe.
+
+Step 3: DNS configure karo:
+- A Record add karo pointing to your host's IP
+- Ya CNAME add karo pointing to your host's domain
+
+Step 4: Wait karo — DNS propagation mein 24-48 hours lag sakte hain. Patience!
+
+Bonus tip: Cloudflare use karo as DNS provider. Fast + free + secure!
+
+6 din mein DNS complete! Ab Load Balancer series shuru hogi.
+
+Tada!
+</Script>
+
+<Frames>
+<Frame title="Step 1: Buy Domain" voiceover="GoDaddy, Namecheap">
+```mermaid
+graph LR
+    A["🛒 Domain Registrar"] --> B["mywebsite.com"]
+    subgraph "Options"
+        C["GoDaddy"]
+        D["Namecheap"]
+        E["Google Domains"]
+    end
+```
+</Frame>
+
+<Frame title="Step 2: Host Website" voiceover="Vercel, Netlify, AWS">
+```mermaid
+graph LR
+    A["💻 Your Code"] --> B["☁️ Hosting Platform"]
+    subgraph "Options"
+        C["Vercel"]
+        D["Netlify"]
+        E["AWS"]
+    end
+```
+</Frame>
+
+<Frame title="Step 3: Configure DNS" voiceover="Add records">
+```mermaid
+graph TD
+    A["In GoDaddy DNS Settings"] --> B["Add A Record"]
+    B --> C["@ → 76.76.21.21"]
+    A --> D["Add CNAME"]
+    D --> E["www → mysite.vercel.app"]
+```
+</Frame>
+
+<Frame title="The Result" voiceover="24-48 hours baad">
+```mermaid
+graph LR
+    A["mywebsite.com"] -->|"DNS Lookup"| B["Vercel Server"]
+    B --> C["🎉 Your Website Live!"]
+    D["⏰ DNS Propagation: 24-48 hrs"]
+```
+</Frame>
+</Frames>
+
+<Social>
+<Reel>
+Website live kaise karte hain? Real DNS setup! 🚀
+
+1. Domain kharido (GoDaddy)
+2. Host karo (Vercel)
+3. DNS configure karo:
+   - A Record → Host IP
+   - CNAME → Host domain
+4. Wait 24-48 hours
+
+DNS series complete! ✅
+
+Day 6 of FAANG HLD series!
+
+#systemdesign #faang #coding #dsa #techinterview #developer #softwaredeveloper #india #hinditechcontent
+</Reel>
+
+<YouTubeTitle>
+Real World DNS Setup | GoDaddy + Vercel | FAANG HLD Day 6
+</YouTubeTitle>
+
+<YouTubeDescription>
+Day 6 (Final) of my DNS series in FAANG HLD!
+
+Today: How to actually set up DNS in real world
+
+Steps:
+1. Buy domain (GoDaddy, Namecheap)
+2. Host website (Vercel, Netlify, AWS)
+3. Configure DNS records
+4. Wait for propagation (24-48 hours)
+
+Bonus: Use Cloudflare for faster + secure DNS!
+
+---
+
+🔥 DNS Series Complete!
+Day 1: What is DNS ✅
+Day 2: Domain Structure ✅
+Day 3: Resolution Flow ✅
+Day 4: Why Distributed ✅
+Day 5: DNS Records ✅
+Day 6: Real World Setup ✅
+
+Next up: Load Balancer series!
+
+---
+
+#systemdesign #dns #faang #hld #interviewprep
+</YouTubeDescription>
+</Social>
+
+<Revision>
+- Real world DNS setup steps:
+  1. Buy domain from registrar (GoDaddy, Namecheap)
+  2. Host website (Vercel, Netlify, AWS)
+  3. Add DNS records pointing to host
+  4. Wait for DNS propagation (24-48 hours)
+- A Record: Root domain (@) → IP
+- CNAME: Subdomain (www) → Host domain
+- Cloudflare: Free DNS with CDN benefits
+- TTL: Time To Live, how long DNS is cached
+</Revision>
+
+<Timing>
+| Timestamp | Content | Visual |
+|-----------|---------|--------|
+| 0:00-0:03 | Hook | Talking head |
+| 0:03-0:12 | Buy domain | Frame 1 |
+| 0:12-0:22 | Host website | Frame 2 |
+| 0:22-0:38 | Configure DNS | Frame 3 |
+| 0:38-0:48 | Result | Frame 4 |
+| 0:48-0:50 | Sign-off | Talking head |
+</Timing>

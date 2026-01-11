@@ -1,0 +1,139 @@
+---
+title: "DNS — Domain Structure"
+series: "dns"
+day: 2
+status: "posted"
+publishedDate: "2025-01-16"
+duration: "40 sec"
+thumbnailText: "www.google.com 🔍"
+---
+
+<Script>
+Aaj tha FAANG HLD ka day 2 for me.
+
+Kal bataya tha ki DNS naam se IP dhundta hai. But ye actually karta kaise hai?
+
+Dekho, www.google.com — ye ek naam hai, but isme 3 parts hain.
+
+.com — ye TLD hai, Top Level Domain. Jaise .org, .in, .io
+
+google — ye actual domain hai, jo company ne register karaya hai
+
+www — ye subdomain hai, jo company khud set karti hai
+
+So jab tum google.com type karo, DNS in parts ko right se left padhta hai.
+
+Kal bataunga ki ye resolution actually hota kaise hai.
+
+Tada!
+</Script>
+
+<Frames>
+<Frame title="Domain Parts" voiceover="3 parts hain">
+```mermaid
+graph LR
+    A["www"] --> B["google"] --> C[".com"]
+    A1["Subdomain"] -.-> A
+    B1["Domain"] -.-> B
+    C1["TLD"] -.-> C
+```
+</Frame>
+
+<Frame title="TLD Examples" voiceover="Top Level Domain">
+```mermaid
+graph TD
+    subgraph "Top Level Domains"
+        A[".com — Commercial"]
+        B[".org — Organization"]
+        C[".in — India"]
+        D[".io — Tech Startups"]
+        E[".gov — Government"]
+    end
+```
+</Frame>
+
+<Frame title="Reading Order" voiceover="Right to left padhta hai">
+```mermaid
+graph RL
+    A[".com"] -->|"1️⃣ First"| B["google"]
+    B -->|"2️⃣ Second"| C["www"]
+    C -->|"3️⃣ Third"| D["🎯 IP Address"]
+```
+</Frame>
+
+<Frame title="Cliffhanger" voiceover="Resolution kaise hota hai?">
+```mermaid
+graph TD
+    A["www.google.com"] --> B["🔮 ???"]
+    B --> C["Resolution Process"]
+    C --> D["Kal bataunga..."]
+```
+</Frame>
+</Frames>
+
+<Social>
+<Reel>
+www.google.com mein kitne parts hain? 🤔
+
+3 parts:
+- .com = TLD (Top Level Domain)
+- google = Domain
+- www = Subdomain
+
+DNS right se left read karta hai!
+
+Day 2 of FAANG HLD series. Follow for more!
+
+#systemdesign #faang #coding #dsa #techinterview #developer #softwaredeveloper #india #hinditechcontent
+</Reel>
+
+<YouTubeTitle>
+Domain Structure Explained | FAANG HLD Day 2 | DNS Series
+</YouTubeTitle>
+
+<YouTubeDescription>
+Day 2 of my FAANG High-Level Design series!
+
+Today: How domain names are structured
+
+www.google.com has 3 parts:
+- .com = TLD (Top Level Domain)
+- google = Domain name
+- www = Subdomain
+
+DNS reads these RIGHT to LEFT to find your IP!
+
+---
+
+🔥 Follow the series:
+Day 1: DNS Intro ✅
+Day 2: Domain Structure (You're here!)
+Day 3: Resolution Flow
+Day 4: Why Distributed
+Day 5: DNS Records
+Day 6: Real World Setup
+
+---
+
+#systemdesign #dns #faang #hld #interviewprep
+</YouTubeDescription>
+</Social>
+
+<Revision>
+- Domain has 3 parts: subdomain.domain.TLD
+- TLD = Top Level Domain (.com, .org, .in)
+- Domain = registered name (google, facebook)
+- Subdomain = optional prefix (www, mail, api)
+- DNS reads RIGHT to LEFT
+</Revision>
+
+<Timing>
+| Timestamp | Content | Visual |
+|-----------|---------|--------|
+| 0:00-0:03 | Hook | Talking head |
+| 0:03-0:12 | Domain parts | Frame 1 |
+| 0:12-0:22 | TLD examples | Frame 2 |
+| 0:22-0:32 | Reading order | Frame 3 |
+| 0:32-0:38 | Cliffhanger | Frame 4 |
+| 0:38-0:40 | Sign-off | Talking head |
+</Timing>
